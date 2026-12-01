@@ -146,9 +146,20 @@ const emit = defineEmits(['update:search'])
   border: 1px solid #ffffff;
   border-radius: 60px;
   padding: 6px 20px;
+  color: #ffffff;
+  cursor: pointer;
+  transition: all 0.2s ease;
 }
 
 .filter__button:not(:last-child) {
   margin-right: 10px;
+}
+.filter__button:hover {
+  border-color: #B672FF;
+  color: #B672FF;
+}
+.filter__button_active {
+  border-color: #AD61FF;
+  color: #AD61FF;
 }
 </style>
