@@ -1,20 +1,64 @@
 <script setup>
 import { computed, ref } from 'vue'
-import Navbar from '~/components/Navbar.vue'
+import Navbar from '~/components/TheNavbar.vue'
 import FilterControls from '~/components/FilterControls.vue'
-import Playlist from '~/components/Playlist.vue'
+import Playlist from '~/components/TrackPlaylist.vue'
 import PlayerBar from '~/components/PlayerBar.vue'
-import { tracks } from '~/data/tracks.js'
+
 const search = ref('')
+const selectedAuthor = ref('')
+const selectedYear = ref('')
+const selectedGenre = ref('')
+
+const { data: response, pending, error } = await useFetch(
+  'https://webdev-music-003b5b991590.herokuapp.com/catalog/track/all/',
+)
+const tracks = computed(() => {
+  return Array.isArray(response.value?.data) ? response.value.data : []
+})
+
+function uniqueValues(values) {
+  return [...new Set(values.filter(Boolean))]
+    .sort((a, b) => a.localeCompare(b, 'ru'))
+}
+
+const authors = computed(() =>
+  uniqueValues(tracks.value.map((track) => track.author)),
+)
+const years = computed(() =>
+  [...new Set(
+    tracks.value
+      .map((track) => String(track.release_date ?? '').slice(0, 4))
+      .filter(Boolean),
+  )].sort((a, b) => Number(b) - Number(a)),
+)
+const genres = computed(() =>
+  uniqueValues(
+    tracks.value.flatMap((track) =>
+      Array.isArray(track.genre) ? track.genre : [],
+    ),
+  ),
+)
+
 const visibleTracks = computed(() => {
   const query = search.value.trim().toLocaleLowerCase('ru-RU')
-  if (!query) return tracks
-  return tracks.filter((track) =>
-    `${track.title} ${track.author}`
+
+  return tracks.value.filter((track) => {
+    const searchableText =
+    `${track.name ?? ''} ${track.author ?? ''}`
       .toLocaleLowerCase('ru-RU')
-      .includes(query),
-  )
+
+      const year = String(track.release_date ?? '').slice(0, 4)
+    const trackGenres = Array.isArray(track.genre) ? track.genre : []
+    return (
+      searchableText.includes(query) &&
+      (!selectedAuthor.value || track.author === selectedAuthor.value) &&
+      (!selectedYear.value || year === selectedYear.value) &&
+      (!selectedGenre.value || trackGenres.includes(selectedGenre.value))
+      )
+  })
 })
+
 const playlistImages = [
   '/img/playlist01.png',
   '/img/playlist02.png',
@@ -27,13 +71,29 @@ const playlistImages = [
     <main class="main">
       <Navbar />
       <section class="main__centerblock centerblock">
-        <FilterControls v-model:search="search">
+        <FilterControls 
+        v-model:search="search"
+        v-model:author="selectedAuthor"
+        v-model:year="selectedYear"
+        v-model:genre="selectedGenre"
+        :authors="authors"
+        :years="years"
+        :genres="genres"
+        >
         <template #title>
           <h1 class="centerblock__h2">Треки</h1>
         </template>
         </FilterControls>
+
+        <p v-if="pending" class="playlist__message">
+          Загрузка треков…
+        </p>
+        <p v-else-if="error" class="playlist__message playlist__message_error">
+          Не удалось загрузить треки. Проверьте соединение и обновите страницу.
+        </p>
         
         <Playlist
+          v-else
           id="tracks"
           :tracks="visibleTracks"
         />
@@ -55,7 +115,7 @@ const playlistImages = [
         </div>
       </aside>
     </main>
-    <PlayerBar :track="tracks[0]" />
+    <PlayerBar :track="tracks[0] ?? null" />
   </div>
 </template>
 

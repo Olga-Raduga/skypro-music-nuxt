@@ -1,11 +1,55 @@
 <script setup>
+import { computed, ref } from 'vue'
+
 const props = defineProps({
   search: {
     type: String,
     default: '',
   },
+  authors: { type: Array, default: () => [] },
+  years: { type: Array, default: () => [] },
+  genres: { type: Array, default: () => [] },
+  author: { type: String, default: '' },
+  year: { type: String, default: '' },
+  genre: { type: String, default: '' },
 })
-const emit = defineEmits(['update:search'])
+const emit = defineEmits([
+  'update:search',
+  'update:author',
+  'update:year',
+  'update:genre',
+  ])
+  const openMenu = ref('')
+const filters = computed(() => [
+  {
+    key: 'author',
+    label: 'исполнителю',
+    values: props.authors,
+    selected: props.author,
+    resetLabel: 'Все исполнители',
+  },
+  {
+    key: 'year',
+    label: 'году выпуска',
+    values: props.years,
+    selected: props.year,
+    resetLabel: 'Все годы',
+  },
+  {
+    key: 'genre',
+    label: 'жанру',
+    values: props.genres,
+    selected: props.genre,
+    resetLabel: 'Все жанры',
+  },
+])
+function toggleMenu(key) {
+  openMenu.value = openMenu.value === key ? '' : key
+}
+function selectValue(key, value) {
+  emit(`update:${key}`, value)
+  openMenu.value = ''
+}
 </script>
 <template>
   <div class="filter-controls">
@@ -26,15 +70,44 @@ const emit = defineEmits(['update:search'])
     <slot name="title"></slot>
     <div class="centerblock__filter filter">
       <span class="filter__title">Искать по:</span>
-      <button type="button" class="filter__button _btn-text">
-        исполнителю
+      <div
+        v-for="filter in filters"
+        :key="filter.key"
+        class="filter__group"
+      >
+      <button 
+      type="button" 
+      class="filter__button _btn-text"
+      :class="{ filter__button_active: filter.selected }"
+      :aria-expanded="openMenu === filter.key"
+      @click="toggleMenu(filter.key)"
+      >
+        {{ filter.selected || filter.label }}
       </button>
-      <button type="button" class="filter__button _btn-text">
-        году выпуска
+
+    <div
+      v-if="openMenu === filter.key"
+      class="filter__options"
+    >
+      <button 
+      type="button" 
+      class="filter__option"
+      @click="selectValue(filter.key, '')"
+      >
+        {{ filter.resetLabel }}
       </button>
-      <button type="button" class="filter__button _btn-text">
-        жанру
+
+      <button 
+        v-for="value in filter.values"
+        :key="value"
+        type="button"
+        class="filter__option"
+        @click="selectValue(filter.key, value)"
+      >
+        {{ value }}
       </button>
+    </div>
+      </div>
     </div>
   </div>
 </template>
@@ -119,14 +192,10 @@ const emit = defineEmits(['update:search'])
   display: -webkit-box;
   display: -ms-flexbox;
   display: flex;
-  -webkit-box-orient: horizontal;
-  -webkit-box-direction: normal;
-  -ms-flex-direction: row;
   flex-direction: row;
-  -webkit-box-align: center;
-  -ms-flex-align: center;
   align-items: center;
   margin-bottom: 51px;
+  gap: 10px;
 }
 .filter__title {
   font-style: normal;
@@ -161,5 +230,34 @@ const emit = defineEmits(['update:search'])
 .filter__button_active {
   border-color: #AD61FF;
   color: #AD61FF;
+}
+.filter__group {
+  position: relative;
+}
+.filter__options {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  z-index: 10;
+  min-width: 200px;
+  max-height: 260px;
+  overflow-y: auto;
+  padding: 8px;
+  background: #2d2d2d;
+  border: 1px solid #4e4e4e;
+  border-radius: 8px;
+}
+.filter__option {
+  display: block;
+  width: 100%;
+  padding: 8px 12px;
+  color: #fff;
+  text-align: left;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+.filter__option:hover {
+  background: #414141;
 }
 </style>

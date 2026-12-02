@@ -1,37 +1,59 @@
 <script setup>
 import { computed } from 'vue'
+import FavoriteButton from './FavoriteButton.vue'
+
 const props = defineProps({
 track: {
 type: Object,
 required: true,
 },
 })
-const formattedDate = computed(() => {
-const [year, month, day] = props.track.date.split('-').map(Number)
-const date = new Date(year, month - 1, day, 12)
-return new Intl.DateTimeFormat('ru-RU').format(date)
+
+const formattedDuration = computed(() => {
+  const seconds = Number(props.track.duration_in_seconds)
+
+  if (!Number.isFinite(seconds)) return ''
+
+  const minutes = Math.floor(seconds / 60)
+  const remainingSeconds = String(seconds % 60).padStart(2, '0')
+
+  return `${minutes}:${remainingSeconds}`
 })
 </script>
+
 <template>
-<article class="playlist__item">
-<div class="playlist__track track">
-<div class="track__title">
-<img
-class="track__title-image"
-src="/img/icon/note.svg"
-alt=""
->
-<span class="track__title-link">{{ props.track.title }}</span>
-</div>
-<div class="track__author">
-<span class="track__author-link">{{ props.track.author }}</span>
-</div>
-<div class="track__date">{{ formattedDate }}</div>
-<div class="track__time">
-<span class="track__time-text">{{ props.track.duration }}</span>
-</div>
-</div>
-</article>
+  <article class="playlist__item">
+    <div class="playlist__track track">
+      <div class="track__title">
+        <img
+          class="track__title-image"
+          src="/img/icon/note.svg"
+          alt=""
+        >
+        <span class="track__title-link">
+          {{ props.track.name }}
+        </span>
+      </div>
+      <div class="track__author">
+        <span class="track__author-link">
+          {{ props.track.author }}
+        </span>
+      </div>
+      <div class="track__album">
+        {{ props.track.album || '—' }}
+      </div>
+      <FavoriteButton
+        class="track__like"
+        :track="props.track"
+      />
+
+      <div class="track__time">
+        <span class="track__time-text">
+          {{ formattedDuration }}
+        </span>
+      </div>
+    </div>
+  </article>
 </template>
 <style scoped>
 .playlist__item {
