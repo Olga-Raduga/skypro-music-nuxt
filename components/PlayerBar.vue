@@ -1,4 +1,9 @@
 <script setup>
+import { ref } from 'vue'
+import FavoriteButton from './FavoriteButton.vue'
+
+const volume = ref(50)
+
 const props = defineProps({
   track: {
     type: Object,
@@ -40,9 +45,8 @@ const props = defineProps({
           </div>
         <div class="track-play__author">
           <span class="track-play__author-link">
-            {{ props.track?.title || 'Выберите трек' }}
-          </span>
-          
+            {{ props.track?.name || 'Выберите трек' }}
+          </span>          
         </div>
 
         <div class="track-play__album">
@@ -53,11 +57,28 @@ const props = defineProps({
       </div>
 
             <div class="track-play__like-dis">
-              <button type="button" class="track-play__like" aria-label="Нравится">
-                <img src="/img/icon/like.svg" alt="like">
-              </button>
+              <FavoriteButton
+                class="track-play__like"
+                :track="props.track"
+              />
             </div>
     </div>
+
+    <div class="player__volume">
+  <img
+    class="player__volume-icon"
+    src="/img/icon/volume.svg"
+    alt=""
+  >
+  <input
+    v-model.number="volume"
+    class="player__volume-range"
+    type="range"
+    min="0"
+    max="100"
+    aria-label="Громкость"
+  >
+</div>
 
 
       </div>
@@ -69,9 +90,12 @@ const props = defineProps({
 </template>
 <style scoped>
 .bar {
-  position: absolute;
+  position: fixed;
   bottom: 0;
   left: 0;
+  right: 0;
+  top: auto;
+  z-index: 100;
   width: 100%;
   background: rgba(28, 28, 28, 0.5);
 }
@@ -98,6 +122,7 @@ const props = defineProps({
   flex-direction: row;
   align-items: center;
   justify-content: flex-start;
+  width: 100%;
 }
 
 .bar__volume-block {
@@ -342,5 +367,21 @@ const props = defineProps({
 
 .volume__progress-line {
   width: 109px;
+}
+.player__volume {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+.player__volume-icon {
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+}
+.player__volume-range {
+  width: 85px;
+  accent-color: #a66cff;
+  cursor: pointer;
 }
 </style>

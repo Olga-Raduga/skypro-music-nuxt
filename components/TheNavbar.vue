@@ -1,6 +1,6 @@
 <script setup>
 import { ref } from 'vue'
-const isMenuOpen = ref(true)
+const isMenuOpen = ref(false)
 </script>
 <template>
   <nav class="main__nav nav">
@@ -21,10 +21,43 @@ const isMenuOpen = ref(true)
     <div v-show="isMenuOpen" class="nav__menu menu">
       <ul class="menu__list">
         <li class="menu__item">
-          <a href="#top" class="menu__link">Главное</a>
+         <NuxtLink
+           to="/"
+           class="menu__link"
+           @click="isMenuOpen = false"
+          >
+            Главное
+          </NuxtLink>
         </li>
         <li class="menu__item">
-          <a href="#playlists" class="menu__link">Мои треки</a>
+          <NuxtLink
+            to="/my-tracks"
+            class="menu__link"
+            @click="isMenuOpen = false"
+          >
+            Мои треки
+          </NuxtLink>
+        </li>
+        <li class="menu__item">
+          <button
+            type="button"
+            class="menu__link menu__link_button"
+          >
+            Выйти
+          </button>
+        </li>
+        <li class="menu__item">
+          <button
+            type="button"
+            class="player__btn-theme"
+            aria-label="Сменить тему"
+            >
+            <img 
+            src="/img/theme.png" 
+            alt="Смена темы" 
+            class="player__btn-theme-icon"
+            >
+          </button>
         </li>
       </ul>
     </div>
@@ -100,5 +133,33 @@ const isMenuOpen = ref(true)
   font-size: 16px;
   line-height: 24px;
   text-decoration: none;
+}
+.menu__link_button {
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.player__btn-theme {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+}
+
+.player__btn-theme-icon {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+  display: block;
 }
 </style>
