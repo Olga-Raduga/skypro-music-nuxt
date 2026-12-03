@@ -78,11 +78,12 @@ const formattedDuration = computed(() => {
 }
 
 .track__title-image {
-  flex: 0 0 51px;
-  width: 51px;
-  height: 51px;
-  margin-right: 17px;
+  flex: 0 0 30px;
+  width: 30px;
+  height: 30px;
+  margin-right: 12px;
   background: #313131;
+  object-fit: contain;
   padding: 16px;
 }
 

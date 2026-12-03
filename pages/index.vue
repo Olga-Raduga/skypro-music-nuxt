@@ -140,7 +140,7 @@ const playlistImages = [
   flex-direction: column;
   align-items: stretch;
   justify-content: flex-start;
-  padding: 20px 40px 20px 111px;
+  padding: 20px 40px 20px 32px;
 }
 .centerblock__h2 {
   margin: 0 0 45px;
