@@ -46,6 +46,7 @@ watch(
         class="bar__player-progress"
         type="range"
         min="0"
+        step="any"
         :max="player.duration || 1"
         :value="player.currentTime"
         :disabled="!player.duration"

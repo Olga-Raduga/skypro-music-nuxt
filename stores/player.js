@@ -7,12 +7,21 @@ export const usePlayerStore = defineStore('player', () => {
   const currentTime = ref(0)
   const duration = ref(0)
   const volume = ref(0.5)
+  const playRequest = ref(0)
   
-  function setCurrentTrack(track) {
-    currentTrack.value = track ?? null
-    currentTime.value = 0
-    duration.value = 0
-    isPlaying.value = false
+  function setCurrentTrack(track, options = {}) {
+    const nextTrack = track ?? null
+    const sameTrack =
+      currentTrack.value?.track_file === nextTrack?.track_file
+      currentTrack.value = nextTrack
+      if (!sameTrack) {
+        currentTime.value = 0
+        duration.value = 0
+        isPlaying.value = false
+      }
+      if (options.autoplay && nextTrack?.track_file) {
+        playRequest.value += 1
+      }
   }
   function setIsPlaying(value) {
     isPlaying.value = Boolean(value)
@@ -42,6 +51,7 @@ export const usePlayerStore = defineStore('player', () => {
     currentTime,
     duration,
     volume,
+    playRequest,
     setCurrentTrack,
     setIsPlaying,
     setCurrentTime,

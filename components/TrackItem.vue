@@ -5,7 +5,7 @@ import { usePlayerStore } from '~/stores/player'
 
 const player = usePlayerStore()
 function selectTrack() {
-  player.setCurrentTrack(props.track)
+  player.setCurrentTrack(props.track, { autoplay: true })
 }
 
 const props = defineProps({

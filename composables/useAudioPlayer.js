@@ -104,20 +104,35 @@ export const useAudioPlayer = () => {
     player.setCurrentTime(time)
   }
   watch(
-    () => player.currentTrack?.track_file,
-    () => {
+    [
+      () => player.currentTrack?.track_file,
+      () => player.playRequest,
+    ],
+    ([trackFile, playRequest], [previousTrackFile, previousPlayRequest]) => {
       const audio = audioElement.value
       if (!audio) return
+
+      const trackChanged = trackFile !== previousTrackFile
+      const playRequested = playRequest !== previousPlayRequest
+
+    if (trackChanged) {
       stopProgressUpdates()
       audio.pause()
       audio.currentTime = 0
       player.setIsPlaying(false)
       player.setCurrentTime(0)
       player.setDuration(0)
-      if (player.currentTrack?.track_file) {
+
+      if (trackFile) {
         audio.load()
       }
-    },
+    }
+
+    if (trackFile && playRequested) {
+      void playAudio()
+    }
+  },
+
     { flush: 'post' },
   )
   onMounted(() => {
