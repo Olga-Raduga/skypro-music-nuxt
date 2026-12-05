@@ -1,6 +1,12 @@
 <script setup>
 import { computed } from 'vue'
 import FavoriteButton from './FavoriteButton.vue'
+import { usePlayerStore } from '~/stores/player'
+
+const player = usePlayerStore()
+function selectTrack() {
+  player.setCurrentTrack(props.track, { autoplay: true })
+}
 
 const props = defineProps({
 track: {
@@ -25,14 +31,20 @@ const formattedDuration = computed(() => {
   <article class="playlist__item">
     <div class="playlist__track track">
       <div class="track__title">
-        <img
-          class="track__title-image"
-          src="/img/icon/note.svg"
-          alt=""
+        <button
+          type="button"
+          class="track__title track__title-button"
+          @click="selectTrack"
         >
-        <span class="track__title-link">
-          {{ props.track.name }}
-        </span>
+          <img
+            class="track__title-image"
+            src="/img/icon/note.svg"
+            alt=""
+          >
+          <span class="track__title-link">
+            {{ props.track.name }}
+          </span>
+        </button>
       </div>
       <div class="track__author">
         <span class="track__author-link">
@@ -160,5 +172,14 @@ const formattedDuration = computed(() => {
   line-height: 24px;
   text-align: right;
   color: #696969;
+}
+.track__title-button {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
 }
 </style>

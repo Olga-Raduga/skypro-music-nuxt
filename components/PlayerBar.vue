@@ -1,8 +1,26 @@
 <script setup>
-import { ref } from 'vue'
+import { watch } from 'vue'
 import FavoriteButton from './FavoriteButton.vue'
+import { usePlayerStore } from '~/stores/player'
+import { useAudioPlayer } from '~/composables/useAudioPlayer'
 
-const volume = ref(50)
+const player = usePlayerStore()
+
+const {
+  audioElement,
+  progressPercent,
+  togglePlay,
+  setVolume,
+  seekToTime,
+  onPlay,
+  onPause,
+  onEnded,
+  onLoadedMetadata,
+  onTimeUpdate,
+} = useAudioPlayer()
+
+
+
 
 const props = defineProps({
   track: {
@@ -10,11 +28,32 @@ const props = defineProps({
     default: null,
   },
 })
+
+watch(
+  () => props.track,
+  (track) => {
+    if (track && !player.currentTrack) {
+      player.setCurrentTrack(track)
+    }
+  },
+  { immediate: true },
+)
 </script>
 <template>
   <footer class="bar">
     <div class="bar__content">
-      <div class="bar__player-progress"></div>
+      <input
+        class="bar__player-progress"
+        type="range"
+        min="0"
+        step="any"
+        :max="player.duration || 1"
+        :value="player.currentTime"
+        :disabled="!player.duration"
+        :style="{ '--progress': `${progressPercent}%` }"
+        aria-label="Позиция в треке"
+        @input="seekToTime(Number($event.target.value))"
+      >
 
     <div class="bar__player-block">
 
@@ -23,8 +62,22 @@ const props = defineProps({
         <button type="button" class="player__btn-prev" aria-label="Предыдущий трек">
           <img src="/img/icon/prev.svg" alt="">
         </button>
-        <button type="button" class="player__btn-play" aria-label="Воспроизвести">
-          <img src="/img/icon/play.svg" alt="">
+        <button 
+          type="button" 
+          class="player__btn-play" 
+          :aria-label="player.isPlaying ? 'Пауза' : 'Воспроизвести'"
+          @click="togglePlay"
+        >
+          <img
+            v-if="!player.isPlaying" 
+            src="/img/icon/play.svg" 
+            alt=""
+          >
+
+          <span v-else class="player__pause-icon"     aria-hidden="true">
+            <span></span>
+            <span></span>
+          </span>
         </button>
         <button type="button" class="player__btn-next" aria-label="Следующий трек">
           <img src="/img/icon/next.svg" alt="">
@@ -45,13 +98,13 @@ const props = defineProps({
           </div>
         <div class="track-play__author">
           <span class="track-play__author-link">
-            {{ props.track?.name || 'Выберите трек' }}
+            {{player.currentTrack?.name || props.track?.name || 'Выберите трек' }}
           </span>          
         </div>
 
         <div class="track-play__album">
           <span class="track-play__album-link">
-            {{ props.track?.author || '' }}
+            {{ player.currentTrack?.author || props.track?.author || '' }}
           </span>          
         </div>
       </div>
@@ -71,12 +124,14 @@ const props = defineProps({
     alt=""
   >
   <input
-    v-model.number="volume"
     class="player__volume-range"
     type="range"
     min="0"
-    max="100"
+    max="1"
+    step="0.01"
+    :value="player.volume"
     aria-label="Громкость"
+    @input="setVolume(Number($event.target.value))"
   >
 </div>
 
@@ -86,6 +141,16 @@ const props = defineProps({
 
     </div>
     
+    <audio
+      ref="audioElement"
+      :src="player.currentTrack?.track_file || undefined"
+      preload="metadata"
+      @loadedmetadata="onLoadedMetadata"
+      @timeupdate="onTimeUpdate"
+      @play="onPlay"
+      @pause="onPause"
+      @ended="onEnded"
+    ></audio>
   </footer>
 </template>
 <style scoped>
@@ -104,10 +169,55 @@ const props = defineProps({
   flex-direction: column;
 }
 .bar__player-progress {
+  --progress: 0%;
+  display: block;
   width: 100%;
   height: 5px;
-  background: #2e2e2e;
+  margin: 0;
+  padding: 0;
+  appearance: none;
+  border: 0;
+  background: linear-gradient(
+    to right,
+    #a66cff 0,
+    #a66cff var(--progress),
+    #2e2e2e var(--progress),
+    #2e2e2e 100%
+  );
+  cursor: pointer;
 }
+.bar__player-progress::-webkit-slider-thumb {
+  width: 9px;
+  height: 9px;
+  appearance: none;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+}
+.bar__player-progress::-moz-range-thumb {
+  width: 9px;
+  height: 9px;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+}
+.player__pause-icon {
+  display: flex;
+  gap: 4px;
+  width: 22px;
+  height: 20px;
+  align-items: center;
+  justify-content: center;
+}
+.player__pause-icon span {
+  width: 4px;
+  height: 15px;
+  background: #d9d9d9;
+}
+.player__audio {
+  display: none;
+}
+
 .bar__player-block {
   height: 73px;
   display: flex;
