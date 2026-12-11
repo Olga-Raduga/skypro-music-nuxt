@@ -1,21 +1,22 @@
 <script setup>
-import { computed, ref } from 'vue'
-import Navbar from '~/components/TheNavbar.vue'
+import { computed, watchEffect } from 'vue'
 import FilterControls from '~/components/FilterControls.vue'
 import Playlist from '~/components/TrackPlaylist.vue'
-import PlayerBar from '~/components/PlayerBar.vue'
+import { useFiltersStore } from '~/stores/filters'
+import { usePlayer } from '~/composables/usePlayer'
 
-const search = ref('')
-const selectedAuthor = ref('')
-const selectedYear = ref('')
-const selectedGenre = ref('')
+definePageMeta({ title: 'Главное' })
+
+const filters = useFiltersStore()
+const player = usePlayer()
+
 
 const { data: response, pending, error } = await useFetch(
   'https://webdev-music-003b5b991590.herokuapp.com/catalog/track/all/',
 )
-const tracks = computed(() => {
-  return Array.isArray(response.value?.data) ? response.value.data : []
-})
+const tracks = computed(() => 
+  Array.isArray(response.value?.data) ? response.value.data : [],
+)
 
 function uniqueValues(values) {
   return [...new Set(values.filter(Boolean))]
@@ -40,45 +41,27 @@ const genres = computed(() =>
   ),
 )
 
-const visibleTracks = computed(() => {
-  const query = search.value.trim().toLocaleLowerCase('ru-RU')
+const visibleTracks = computed(() => filters.apply(tracks.value))
 
-  return tracks.value.filter((track) => {
-    const searchableText =
-    `${track.name ?? ''} ${track.author ?? ''}`
-      .toLocaleLowerCase('ru-RU')
-
-      const year = String(track.release_date ?? '').slice(0, 4)
-    const trackGenres = Array.isArray(track.genre) ? track.genre : []
-    return (
-      searchableText.includes(query) &&
-      (!selectedAuthor.value || track.author === selectedAuthor.value) &&
-      (!selectedYear.value || year === selectedYear.value) &&
-      (!selectedGenre.value || trackGenres.includes(selectedGenre.value))
-      )
-  })
+  watchEffect(() => {
+  player.setTrack(visibleTracks.value[0] ?? null)
 })
-
-const playlistImages = [
-  '/img/playlist01.png',
-  '/img/playlist02.png',
-  '/img/playlist03.png',
-]
 </script>
 
 <template>
-  <div id="top" class="app-shell">
-    <main class="main">
-      <Navbar />
       <section class="main__centerblock centerblock">
         <FilterControls 
-        v-model:search="search"
-        v-model:author="selectedAuthor"
-        v-model:year="selectedYear"
-        v-model:genre="selectedGenre"
+        :search="filters.search"
+        :author="filters.author"
+        :year="filters.year"
+        :genre="filters.genre"
         :authors="authors"
         :years="years"
         :genres="genres"
+        @update:search="filters.setFilter('search', $event)"
+        @update:author="filters.setFilter('author', $event)"
+        @update:year="filters.setFilter('year', $event)"
+        @update:genre="filters.setFilter('genre', $event)"
         >
         <template #title>
           <h1 class="centerblock__h2">Треки</h1>
@@ -98,25 +81,7 @@ const playlistImages = [
           :tracks="visibleTracks"
         />
       </section>
-      <aside id="playlists" class="main__sidebar sidebar">
-        <div class="sidebar__personal">
-          <button type="button" class="sidebar__icon" aria-label="Выйти">
-            <img src="/img/icon/logout.png" alt="Выйти" />
-          </button>
-        </div>
-        <div class="sidebar__list">
-          <div
-            v-for="image in playlistImages"
-            :key="image"
-            class="sidebar__item"
-          >
-            <img class="sidebar__img" :src="image" alt="Обложка плейлиста">
-          </div>
-        </div>
-      </aside>
-    </main>
-    <PlayerBar :track="tracks[0] ?? null" />
-  </div>
+      
 </template>
 
 <style scoped>

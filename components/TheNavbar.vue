@@ -31,8 +31,8 @@ const isMenuOpen = ref(false)
         </li>
         <li class="menu__item">
           <NuxtLink
-            to="/my-tracks"
-            class="menu__link"
+            to="/favorites" 
+            class="menu__link" 
             @click="isMenuOpen = false"
           >
             Мои треки
