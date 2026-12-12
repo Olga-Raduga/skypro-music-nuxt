@@ -8,7 +8,7 @@ import { usePlayer } from '~/composables/usePlayer'
 definePageMeta({ title: 'Главное' })
 
 const filters = useFiltersStore()
-const player = usePlayer()
+const { playlist, setPlaylist } = usePlayer()
 
 
 const { data: response, pending, error } = await useFetch(
@@ -44,7 +44,7 @@ const genres = computed(() =>
 const visibleTracks = computed(() => filters.apply(tracks.value))
 
   watchEffect(() => {
-  player.setTrack(visibleTracks.value[0] ?? null)
+  setPlaylist(visibleTracks.value)
 })
 </script>
 
@@ -78,7 +78,7 @@ const visibleTracks = computed(() => filters.apply(tracks.value))
         <Playlist
           v-else
           id="tracks"
-          :tracks="visibleTracks"
+          :tracks="playlist"
         />
       </section>
       

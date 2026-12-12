@@ -1,9 +1,22 @@
-export const usePlayer = () => {
-  const currentTrack = useState('player-current-track', () => null)
+import { storeToRefs } from 'pinia'
+import { usePlayerStore } from '~/stores/player'
 
-  function setTrack(track) {
-    currentTrack.value = track
+export const usePlayer = () => {
+  const player = usePlayerStore()
+  const { currentTrack, playlist } = storeToRefs(player)
+
+  function setTrack(track, options = {}) {
+    player.setCurrentTrack(track, options)
   }
 
-  return { currentTrack, setTrack }
+  function setPlaylist(tracks) {
+    player.setPlaylist(tracks)
+  }
+
+  return { 
+    currentTrack,
+    playlist, 
+    setTrack,
+    setPlaylist,
+  }
 }

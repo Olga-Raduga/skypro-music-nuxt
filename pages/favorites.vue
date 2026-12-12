@@ -6,7 +6,7 @@ import { useFavorites } from '~/composables/useFavorites'
 
 definePageMeta({ title: 'Избранное' })
 
-const player = usePlayer()
+const { playlist, setPlaylist } = usePlayer()
 
 const { data: response, pending, error } = await useFetch(
   'https://webdev-music-003b5b991590.herokuapp.com/catalog/track/all/',
@@ -23,7 +23,7 @@ const favoriteTracks = computed(() =>
 )
 
 watchEffect(() => {
-  player.setTrack(favoriteTracks.value[0] ?? null)
+  setPlaylist(favoriteTracks.value)
 })
 </script>
 
@@ -34,6 +34,10 @@ watchEffect(() => {
     <p v-else-if="error" class="playlist__message playlist__message_error">
       Не удалось загрузить треки. Проверьте соединение и обновите страницу.
     </p>
-    <Playlist v-else id="tracks" :tracks="favoriteTracks" />
+    <Playlist 
+      v-else 
+      id="tracks" 
+      :tracks="playlist" 
+    />
   </section>
 </template>

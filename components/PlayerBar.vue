@@ -59,42 +59,109 @@ watch(
 
       <div class="bar__player player">
         <div class="player__controls">
-        <button type="button" class="player__btn-prev" aria-label="Предыдущий трек">
-          <img src="/img/icon/prev.svg" alt="">
+        <button 
+          type="button" 
+          class="player__btn-prev" 
+          aria-label="Предыдущий трек"
+          :disabled="!player.canGoPrevious"
+          @click="player.previousTrack"
+        >
+          <NuxtImg 
+            src="/img/icon/prev.svg" 
+            alt=""
+            width="15"
+            height="14"
+            placeholder
+          />
         </button>
+
         <button 
           type="button" 
           class="player__btn-play" 
           :aria-label="player.isPlaying ? 'Пауза' : 'Воспроизвести'"
           @click="togglePlay"
         >
-          <img
+          <NuxtImg
             v-if="!player.isPlaying" 
             src="/img/icon/play.svg" 
             alt=""
-          >
+            width="22"
+            height="20"
+            placeholder
+          />
 
-          <span v-else class="player__pause-icon"     aria-hidden="true">
+          <span 
+            v-else 
+            class="player__pause-icon"     
+            aria-hidden="true"
+          >
             <span></span>
             <span></span>
           </span>
         </button>
-        <button type="button" class="player__btn-next" aria-label="Следующий трек">
-          <img src="/img/icon/next.svg" alt="">
+
+        <button 
+          type="button" 
+          class="player__btn-next" 
+          aria-label="Следующий трек"
+          :disabled="!player.canGoNext"
+          @click="player.nextTrack">
+
+          <NuxtImg 
+            src="/img/icon/next.svg" 
+            alt=""
+            width="15"
+            height="14"
+            placeholder
+          />
         </button>
-        <button type="button" class="player__btn-repeat" aria-label="Повторить трек">
-          <img src="/img/icon/repeat.svg" alt="">
+
+        <button 
+          type="button" 
+          class="player__btn-repeat"
+          :class="{ player__control_active: player.isLoop }"
+          :aria-pressed="player.isLoop" 
+          aria-label="Повторить трек"
+          @click="player.toggleLoop"
+        >
+          <NuxtImg 
+            src="/img/icon/repeat.svg" 
+            alt=""
+            width="18"
+            height="12"
+            placeholder
+          />
         </button>
-        <button type="button" class="player__btn-shuffle" aria-label="Перемешать">
-          <img src="/img/icon/shuffle.svg" alt="">
+
+        <button 
+          type="button" 
+          class="player__btn-shuffle"
+          :class="{ player__control_active: player.isShuffle }"
+          :aria-pressed="player.isShuffle" 
+          aria-label="Перемешать"
+          @click="player.toggleShuffle"
+        >
+          <NuxtImg 
+            src="/img/icon/shuffle.svg" 
+            alt=""
+            width="19"
+            height="12"
+            placeholder
+          />
         </button>
       </div>
-      <!-- исправила -->
+      
     <div class="player__track-play track-play">
       <div class="track-play__contain">
         
          <div class="track-play__image">
-                <img src="/img/icon/note.svg" alt="music">
+                <NuxtImg 
+                  src="/img/icon/note.svg" 
+                  alt="music"
+                  width="18"
+                  height="17"
+                  placeholder
+                />
           </div>
         <div class="track-play__author">
           <span class="track-play__author-link">
@@ -112,17 +179,20 @@ watch(
             <div class="track-play__like-dis">
               <FavoriteButton
                 class="track-play__like"
-                :track="props.track"
+                :track="player.currentTrack || props.track"
               />
             </div>
     </div>
 
     <div class="player__volume">
-  <img
-    class="player__volume-icon"
-    src="/img/icon/volume.svg"
-    alt=""
-  >
+      <NuxtImg
+        class="player__volume-icon"
+        src="/img/icon/volume.svg"
+        alt="Громкость"
+        width="18"
+        height="18"
+        placeholder
+      />
   <input
     class="player__volume-range"
     type="range"
@@ -260,6 +330,21 @@ watch(
   background: transparent;
   border: none;
   cursor: pointer;
+}
+.player__controls button:disabled {
+  cursor: not-allowed;
+  opacity: 0.35;
+}
+
+.player__control_active {
+  border-radius: 50%;
+  background: rgba(173, 97, 255, 0.16) !important;
+}
+
+.player__control_active img {
+  filter: brightness(0) saturate(100%) invert(48%)
+    sepia(93%) saturate(1998%) hue-rotate(243deg)
+    brightness(101%) contrast(101%);
 }
 
 
