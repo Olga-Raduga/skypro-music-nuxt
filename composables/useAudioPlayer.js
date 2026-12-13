@@ -49,9 +49,17 @@ export const useAudioPlayer = () => {
     if (audio) {
       audio.currentTime = 0
     }
+
     player.setCurrentTime(0)
+
+    if (player.isLoop) {
+      player.replayCurrent()
+      return
+    }
+
     player.setIsPlaying(false)
   }
+  
   function onLoadedMetadata() {
     const audio = audioElement.value
     if (audio && Number.isFinite(audio.duration)) {

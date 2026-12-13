@@ -54,11 +54,14 @@ function selectValue(key, value) {
 <template>
   <div class="filter-controls">
     <label class="centerblock__search search">
-      <img
+      <NuxtImg
         class="search__svg"
         src="/img/icon/search.svg"
         alt=""
-      >
+        width="17"
+        height="17"
+        placeholder
+      />
       <input
         class="search__text"
         type="search"

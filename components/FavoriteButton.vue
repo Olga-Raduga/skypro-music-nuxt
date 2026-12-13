@@ -35,11 +35,14 @@ function handleClick() {
     "
     @click.stop="handleClick"
   >
-    <img
+    <NuxtImg
       v-if="!isLiked"
       src="/img/icon/like.svg"
       alt=""
-    >
+      width="14"
+      height="14"
+      placeholder
+    />
     <svg
       v-else
       viewBox="0 0 24 24"

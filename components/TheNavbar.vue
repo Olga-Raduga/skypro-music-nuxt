@@ -2,10 +2,18 @@
 import { ref } from 'vue'
 const isMenuOpen = ref(false)
 </script>
+
 <template>
   <nav class="main__nav nav">
     <a class="nav__logo logo" href="#top" aria-label="Skypro.Music">
-      <img class="logo__image" src="/img/logo.png" alt="Skypro.Music">
+      <NuxtImg 
+        class="logo__image" 
+        src="/img/logo.png" 
+        alt="Skypro.Music"
+        width="114"
+        height="17"
+        placeholder
+      />
     </a>
     <button
       type="button"
@@ -52,11 +60,14 @@ const isMenuOpen = ref(false)
             class="player__btn-theme"
             aria-label="Сменить тему"
             >
-            <img 
-            src="/img/theme.png" 
-            alt="Смена темы" 
-            class="player__btn-theme-icon"
-            >
+            <NuxtImg 
+              src="/img/theme.png" 
+              alt="Сменить тему" 
+              class="player__btn-theme-icon"
+              width="20"
+              height="20"
+              placeholder
+            />
           </button>
         </li>
       </ul>
