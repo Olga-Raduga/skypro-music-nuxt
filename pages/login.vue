@@ -1,7 +1,10 @@
 <script setup>
 import { ref } from 'vue'
+import { useAuthStore } from '~/stores/auth'
 
 definePageMeta({ layout: 'auth', title: 'Вход' })
+
+const auth = useAuthStore()
 
 const email = ref('')
 const password = ref('')
@@ -10,8 +13,7 @@ const formError = ref('')
 
 async function submit() {
   formError.value = ''
-
-  // Простая валидация на клиенте
+  
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value)) {
     formError.value = 'Введите корректный e-mail'
     return
@@ -23,23 +25,45 @@ async function submit() {
 
   isLoading.value = true
   try {
-    const res = await $fetch(
+    const credentials = {
+      email: email.value,
+      password: password.value,
+    }
+
+    const userResponse = await $fetch(
       'https://webdev-music-003b5b991590.herokuapp.com/user/login/',
       {
         method: 'POST',
-        body: { email: email.value, password: password.value },
+        body: credentials,
       },
     )
-    const token = res?.access?.token ?? res?.token
-    if (!token) throw new Error('Некорректный ответ сервера')
 
-    // Токен сохраняем — он понадобится для запросов к API
-    localStorage.setItem('skypro-music-token', token)
+    const tokenResponse = await $fetch(
+      'https://webdev-music-003b5b991590.herokuapp.com/user/token/',
+      {
+        method: 'POST',
+        body: credentials,
+      },
+    )
 
-    // Редирект без перезагрузки страницы
+    const isSaved = auth.saveSession({
+      user: userResponse?.result ?? userResponse,
+      accessToken: tokenResponse?.access,
+      refreshToken: tokenResponse?.refresh,
+    })
+
+    if (!isSaved) {
+      throw new Error('Не удалось сохранить данные авторизации')
+    }
+
+
+
+
+
+    
     await navigateTo('/', { replace: true })
   } catch {
-    // Ошибка API -> показываем страницу ошибки через showError
+    
     showError({
       statusCode: 401,
       statusMessage: 'Не удалось войти. Проверьте e-mail и пароль.',
@@ -51,12 +75,38 @@ async function submit() {
 </script>
 
 <template>
-  <form class="auth-form" @submit.prevent="submit">
-    <h1 class="auth-form__title">Вход</h1>
-    <input v-model="email" class="auth-form__input" type="text" placeholder="E-mail" />
-    <input v-model="password" class="auth-form__input" type="password" placeholder="Пароль" />
-    <p v-if="formError" class="auth-form__error">{{ formError }}</p>
-    <button class="auth-form__button" type="submit" :disabled="isLoading">
+  <form 
+    class="auth-form" 
+    @submit.prevent="submit">
+    <h1 
+      class="auth-form__title"
+    >Вход
+    </h1>
+    <input 
+      v-model="email" 
+      class="auth-form__input" 
+      type="email" 
+      placeholder="E-mail"
+      autocomplete="email" 
+    >
+    <input 
+      v-model="password" 
+      class="auth-form__input" 
+      type="password" 
+      placeholder="Пароль"
+      autocomplete="current-password" 
+    >
+    <p 
+      v-if="formError" 
+      class="auth-form__error"
+    >
+      {{ formError }}
+    </p>
+    <button 
+      class="auth-form__button" 
+      type="submit" 
+      :disabled="isLoading"
+    >
       {{ isLoading ? 'Входим…' : 'Войти' }}
     </button>
   </form>

@@ -1,10 +1,19 @@
 <script setup>
+import { useAuthStore } from '~/stores/auth'
 import TheNavbar from '~/components/TheNavbar.vue'
 import PlayerBar from '~/components/PlayerBar.vue'
 import { usePlayer } from '~/composables/usePlayer'
 
 const route = useRoute()
 const { currentTrack } = usePlayer()
+
+const auth = useAuthStore()
+
+async function handleLogout() {
+  auth.logout()
+  await navigateTo('/login')
+}
+
 
 useHead({
   title: computed(() =>
@@ -28,7 +37,12 @@ useHead({
       <slot />
       <aside class="main__sidebar sidebar">
         <div class="sidebar__personal">
-          <button type="button" class="sidebar__icon" aria-label="Выйти">
+          <button 
+            type="button" 
+            class="sidebar__icon" 
+            aria-label="Выйти"
+            @click="handleLogout"
+          >
             <NuxtImg 
               src="/img/icon/logout.png" 
               alt="Выйти"
