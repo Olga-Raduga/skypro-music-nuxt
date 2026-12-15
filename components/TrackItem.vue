@@ -36,11 +36,14 @@ const formattedDuration = computed(() => {
           class="track__title track__title-button"
           @click="selectTrack"
         >
-          <img
+          <NuxtImg
             class="track__title-image"
             src="/img/icon/note.svg"
             alt=""
-          >
+            width="30"
+            height="30"
+            placeholder
+          />
           <span class="track__title-link">
             {{ props.track.name }}
           </span>

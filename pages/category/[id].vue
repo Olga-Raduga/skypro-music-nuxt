@@ -4,7 +4,7 @@ import Playlist from '~/components/TrackPlaylist.vue'
 import { usePlayer } from '~/composables/usePlayer'
 
 const route = useRoute()
-const player = usePlayer()
+const { playlist, setPlaylist } = usePlayer()
 
 const { data: response, pending, error } = await useFetch(
   () => `https://webdev-music-003b5b991590.herokuapp.com/catalog/selection/${route.params.id}/`,
@@ -58,7 +58,7 @@ useHead({
 })
 
 watchEffect(() => {
-  player.setTrack(tracks.value[0] ?? null)
+  setPlaylist(tracks.value)
 })
 </script>
 
@@ -85,7 +85,7 @@ watchEffect(() => {
     <Playlist 
       v-else 
       id="tracks" 
-      :tracks="tracks" 
+      :tracks="playlist" 
     />
   </section>
 </template>

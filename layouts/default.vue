@@ -29,23 +29,44 @@ useHead({
       <aside class="main__sidebar sidebar">
         <div class="sidebar__personal">
           <button type="button" class="sidebar__icon" aria-label="Выйти">
-            <img src="/img/icon/logout.png" alt="Выйти" />
+            <NuxtImg 
+              src="/img/icon/logout.png" 
+              alt="Выйти"
+              width="43"
+              height="43"
+              placeholder
+            />
           </button>
         </div>
         <div class="sidebar__list">
 
             <NuxtLink
-            v-for="i in 3"
-            :key="i"
-            :to="`/category/${i}`"
-            class="sidebar__item"
-          >
-            <img class="sidebar__img" :src="`/img/playlist0${i}.png`" alt="Подборка" />
+              v-for="i in 3"
+              :key="i"
+              :to="`/category/${i}`"
+              class="sidebar__item"
+            >
+            <NuxtImg 
+              class="sidebar__img" 
+              :src="`/img/playlist0${i}.png`" alt="Подборка"
+              width="250"
+              height="150"
+              placeholder
+            />
           </NuxtLink>
         </div>
       </aside>
     </main>
-    <PlayerBar :track="currentTrack" />
+    <ClientOnly>
+      <PlayerBar :track="currentTrack" />
+
+      <template #fallback>
+        <div
+          class="player-fallback"
+          aria-hidden="true"
+        ></div>
+      </template>
+    </ClientOnly>
   </div>
 </template>
 
@@ -174,6 +195,9 @@ useHead({
   margin: 0 auto;
   position: relative;
   background-color: #181818;
+}
+.player-fallback {
+  height: 78px;
 }
 @media (max-width: 1100px) {
   .main {

@@ -19,11 +19,14 @@ defineProps({
           aria-label="Добавить в Мои треки"
         ></div>
         <div class="playlist-title__col col05">
-          <img
+          <NuxtImg
             class="playlist-title__duration"
             src="/img/icon/duration.svg"
             alt="Длительность"
-          >
+            width="16"
+            height="16"
+            placeholder
+          />
         </div>       
       </div>
     </div>
