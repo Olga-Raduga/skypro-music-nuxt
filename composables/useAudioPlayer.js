@@ -74,10 +74,16 @@ export const useAudioPlayer = () => {
   }
   async function playAudio() {
     const audio = audioElement.value
-    if (!audio || !player.currentTrack?.track_file) return
+    if (!audio || !player.currentTrack?.track_file) {
+      return
+    } 
     try {
       await audio.play()
     } catch (error) {
+      if (error?.name === 'AbortError') {
+        return
+    }
+
       player.setIsPlaying(false)
       console.error('Не удалось воспроизвести трек', error)
     }
