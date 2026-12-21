@@ -2,7 +2,10 @@
 import { ref } from 'vue'
 import { useAuthStore } from '~/stores/auth'
 
-definePageMeta({ layout: 'auth', title: 'Вход' })
+definePageMeta({ 
+  layout: 'auth', 
+  title: 'Вход', 
+})
 
 const auth = useAuthStore()
 
@@ -55,11 +58,6 @@ async function submit() {
     if (!isSaved) {
       throw new Error('Не удалось сохранить данные авторизации')
     }
-
-
-
-
-
     
     await navigateTo('/', { replace: true })
   } catch {
