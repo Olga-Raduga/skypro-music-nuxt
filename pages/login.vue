@@ -76,15 +76,24 @@ async function submit() {
   <form 
     class="auth-form" 
     @submit.prevent="submit">
-    <h1 
-      class="auth-form__title"
-    >Вход
-    </h1>
-    <input 
+
+    <NuxtLink
+      to="/"
+      class="auth-form__logo-link"
+    >
+      <img
+        class="auth-form__logo"
+        src="/img/logo_modal.svg"
+        alt="Skypro Music"
+      >
+    </NuxtLink>
+
+    <div class="auth-form__inputs">
+      <input 
       v-model="email" 
       class="auth-form__input" 
       type="email" 
-      placeholder="E-mail"
+      placeholder="Почта"
       autocomplete="email" 
     >
     <input 
@@ -94,19 +103,34 @@ async function submit() {
       placeholder="Пароль"
       autocomplete="current-password" 
     >
+    </div>
+
+    
     <p 
       v-if="formError" 
       class="auth-form__error"
     >
       {{ formError }}
     </p>
-    <button 
+
+    <div class="auth-form__buttons">
+      <button 
       class="auth-form__button" 
       type="submit" 
       :disabled="isLoading"
     >
       {{ isLoading ? 'Входим…' : 'Войти' }}
-    </button>
+      </button>
+
+      <NuxtLink
+        to="/signup"
+        class="auth-form__button auth-form__button_signup"
+      >
+        Зарегистрироваться
+      </NuxtLink>
+    </div>
+    
+
   </form>
 </template>
 
@@ -118,36 +142,103 @@ async function submit() {
   display: flex;
   flex-direction: column;
   gap: 16px;
-  background: #1f1f1f;
+  background: #ffffff;
   border-radius: 12px;
+  box-sizing: border-box;
 }
 .auth-form__title {
   margin: 0;
   font-weight: 400;
   text-align: center;
 }
+
+.auth-form__logo-link {
+  margin-bottom: 34px;
+  display: inline-flex;
+  justify-content: center;
+}
+
+.auth-form__logo {
+  width: 140px;
+  height: 21px;
+  object-fit: contain;
+}
+
+.auth-form__inputs {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  margin-bottom: 20px;
+}
 .auth-form__input {
-  padding: 12px 16px;
-  border-radius: 8px;
-  border: 1px solid #4e4e4e;
-  background: #181818;
+  padding: 8px 1px;
+  border: none;
+  background:transparent;
+  border-bottom: 1px solid #D0CECE;
   color: #fff;
+  font-size: 18px;
+  line-height: 24px;
+}
+.auth-form__input::placeholder {
+  color: #d0cece;
+  font-size: 18px;
+  line-height: 24px;
 }
 .auth-form__error {
   margin: 0;
   color: #ff6b6b;
   font-size: 14px;
 }
+.auth-form__buttons {
+  width: 100%;
+  margin-top: 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
 .auth-form__button {
   padding: 12px;
   border: none;
   border-radius: 8px;
-  background: #ad61ff;
+  background: #580EA2;
   color: #fff;
   cursor: pointer;
+  font-size: 18px;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.auth-form__button_enter {
+  border: none;
+  background-color: #580ea2;
+  color: #ffffff;
+}
+
+.auth-form__button_enter:hover:not(:disabled) {
+  background-color: #3f007d;
+}
+
+.auth-form__button_enter:active:not(:disabled) {
+  background-color: #271a58;
 }
 .auth-form__button:disabled {
   opacity: 0.6;
   cursor: default;
+}
+.auth-form__button_signup {
+  border: 1px solid #D0CECE;
+  background-color: transparent;
+  color: #000000;
+  box-sizing: border-box;
+}
+
+.auth-form__button_signup:hover {
+  background-color: #f4f5f6;
+}
+
+.auth-form__button_signup:active {
+  background-color: #d9d9d9;
 }
 </style>
