@@ -115,7 +115,7 @@ async function submit() {
 
     <div class="auth-form__buttons">
       <button 
-      class="auth-form__button" 
+      class="auth-form__button auth-form__button_enter" 
       type="submit" 
       :disabled="isLoading"
     >
@@ -176,9 +176,10 @@ async function submit() {
   border: none;
   background:transparent;
   border-bottom: 1px solid #D0CECE;
-  color: #fff;
+  color: #000000;
   font-size: 18px;
   line-height: 24px;
+  outline: none;
 }
 .auth-form__input::placeholder {
   color: #d0cece;
