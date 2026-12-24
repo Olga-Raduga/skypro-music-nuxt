@@ -37,6 +37,12 @@ useHead({
       <slot />
       <aside class="main__sidebar sidebar">
         <div class="sidebar__personal">
+          <span
+            v-if="auth.user?.username"
+            class="sidebar__personal-name"
+          >
+            {{ (auth.user?.username || auth.user?.email || 'Пользователь').replace(/^user_/, '') }}
+          </span>
           <button 
             type="button" 
             class="sidebar__icon" 
@@ -55,14 +61,19 @@ useHead({
         <div class="sidebar__list">
 
             <NuxtLink
-              v-for="i in 3"
-              :key="i"
-              :to="`/category/${i}`"
+              v-for="item in [
+                { id: 2, img: '/img/playlist01.png', alt: 'Плейлист дня' },
+                { id: 3, img: '/img/playlist02.png', alt: '100 танцевальных хитов' },
+                { id: 4, img: '/img/playlist03.png', alt: 'Инди-заряд' },
+              ]"
+              :key="item.id"
+              :to="`/category/${item.id}`"
               class="sidebar__item"
             >
             <NuxtImg 
               class="sidebar__img" 
-              :src="`/img/playlist0${i}.png`" alt="Подборка"
+              :src="item.img"
+              :alt="item.alt"
               width="250"
               height="150"
               placeholder
