@@ -100,7 +100,13 @@ export const usePlayerStore = defineStore('player', () => {
       return
     }
 
-    setCurrentTrack(playlist.value[0] ?? null)
+    if (!currentTrack.value) {
+      setCurrentTrack(playlist.value[0] ?? null)
+      return
+    }
+
+    currentIndex.value = -1
+
   }
 
   function nextTrack() {

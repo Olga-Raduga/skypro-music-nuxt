@@ -1,7 +1,13 @@
 <script setup>
 import { ref } from 'vue'
+import { useAuthStore } from '~/stores/auth'
 
-definePageMeta({ layout: 'auth', title: 'Вход' })
+definePageMeta({ 
+  layout: 'auth', 
+  title: 'Вход', 
+})
+
+const auth = useAuthStore()
 
 const email = ref('')
 const password = ref('')
@@ -10,8 +16,7 @@ const formError = ref('')
 
 async function submit() {
   formError.value = ''
-
-  // Простая валидация на клиенте
+  
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value)) {
     formError.value = 'Введите корректный e-mail'
     return
@@ -23,23 +28,40 @@ async function submit() {
 
   isLoading.value = true
   try {
-    const res = await $fetch(
+    const credentials = {
+      email: email.value,
+      password: password.value,
+    }
+
+    const userResponse = await $fetch(
       'https://webdev-music-003b5b991590.herokuapp.com/user/login/',
       {
         method: 'POST',
-        body: { email: email.value, password: password.value },
+        body: credentials,
       },
     )
-    const token = res?.access?.token ?? res?.token
-    if (!token) throw new Error('Некорректный ответ сервера')
 
-    // Токен сохраняем — он понадобится для запросов к API
-    localStorage.setItem('skypro-music-token', token)
+    const tokenResponse = await $fetch(
+      'https://webdev-music-003b5b991590.herokuapp.com/user/token/',
+      {
+        method: 'POST',
+        body: credentials,
+      },
+    )
 
-    // Редирект без перезагрузки страницы
+    const isSaved = auth.saveSession({
+      user: userResponse?.result ?? userResponse,
+      accessToken: tokenResponse?.access,
+      refreshToken: tokenResponse?.refresh,
+    })
+
+    if (!isSaved) {
+      throw new Error('Не удалось сохранить данные авторизации')
+    }
+    
     await navigateTo('/', { replace: true })
   } catch {
-    // Ошибка API -> показываем страницу ошибки через showError
+    
     showError({
       statusCode: 401,
       statusMessage: 'Не удалось войти. Проверьте e-mail и пароль.',
@@ -51,14 +73,64 @@ async function submit() {
 </script>
 
 <template>
-  <form class="auth-form" @submit.prevent="submit">
-    <h1 class="auth-form__title">Вход</h1>
-    <input v-model="email" class="auth-form__input" type="text" placeholder="E-mail" />
-    <input v-model="password" class="auth-form__input" type="password" placeholder="Пароль" />
-    <p v-if="formError" class="auth-form__error">{{ formError }}</p>
-    <button class="auth-form__button" type="submit" :disabled="isLoading">
+  <form 
+    class="auth-form" 
+    @submit.prevent="submit">
+
+    <NuxtLink
+      to="/"
+      class="auth-form__logo-link"
+    >
+      <img
+        class="auth-form__logo"
+        src="/img/logo_modal.svg"
+        alt="Skypro Music"
+      >
+    </NuxtLink>
+
+    <div class="auth-form__inputs">
+      <input 
+      v-model="email" 
+      class="auth-form__input" 
+      type="email" 
+      placeholder="Почта"
+      autocomplete="email" 
+    >
+    <input 
+      v-model="password" 
+      class="auth-form__input" 
+      type="password" 
+      placeholder="Пароль"
+      autocomplete="current-password" 
+    >
+    </div>
+
+    
+    <p 
+      v-if="formError" 
+      class="auth-form__error"
+    >
+      {{ formError }}
+    </p>
+
+    <div class="auth-form__buttons">
+      <button 
+      class="auth-form__button auth-form__button_enter" 
+      type="submit" 
+      :disabled="isLoading"
+    >
       {{ isLoading ? 'Входим…' : 'Войти' }}
-    </button>
+      </button>
+
+      <NuxtLink
+        to="/signup"
+        class="auth-form__button auth-form__button_signup"
+      >
+        Зарегистрироваться
+      </NuxtLink>
+    </div>
+    
+
   </form>
 </template>
 
@@ -70,36 +142,104 @@ async function submit() {
   display: flex;
   flex-direction: column;
   gap: 16px;
-  background: #1f1f1f;
+  background: #ffffff;
   border-radius: 12px;
+  box-sizing: border-box;
 }
 .auth-form__title {
   margin: 0;
   font-weight: 400;
   text-align: center;
 }
+
+.auth-form__logo-link {
+  margin-bottom: 34px;
+  display: inline-flex;
+  justify-content: center;
+}
+
+.auth-form__logo {
+  width: 140px;
+  height: 21px;
+  object-fit: contain;
+}
+
+.auth-form__inputs {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  margin-bottom: 20px;
+}
 .auth-form__input {
-  padding: 12px 16px;
-  border-radius: 8px;
-  border: 1px solid #4e4e4e;
-  background: #181818;
-  color: #fff;
+  padding: 8px 1px;
+  border: none;
+  background:transparent;
+  border-bottom: 1px solid #D0CECE;
+  color: #000000;
+  font-size: 18px;
+  line-height: 24px;
+  outline: none;
+}
+.auth-form__input::placeholder {
+  color: #d0cece;
+  font-size: 18px;
+  line-height: 24px;
 }
 .auth-form__error {
   margin: 0;
   color: #ff6b6b;
   font-size: 14px;
 }
+.auth-form__buttons {
+  width: 100%;
+  margin-top: 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
 .auth-form__button {
   padding: 12px;
   border: none;
   border-radius: 8px;
-  background: #ad61ff;
+  background: #580EA2;
   color: #fff;
   cursor: pointer;
+  font-size: 18px;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.auth-form__button_enter {
+  border: none;
+  background-color: #580ea2;
+  color: #ffffff;
+}
+
+.auth-form__button_enter:hover:not(:disabled) {
+  background-color: #3f007d;
+}
+
+.auth-form__button_enter:active:not(:disabled) {
+  background-color: #271a58;
 }
 .auth-form__button:disabled {
   opacity: 0.6;
   cursor: default;
+}
+.auth-form__button_signup {
+  border: 1px solid #D0CECE;
+  background-color: transparent;
+  color: #000000;
+  box-sizing: border-box;
+}
+
+.auth-form__button_signup:hover {
+  background-color: #f4f5f6;
+}
+
+.auth-form__button_signup:active {
+  background-color: #d9d9d9;
 }
 </style>
