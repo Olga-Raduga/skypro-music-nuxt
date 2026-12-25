@@ -4,7 +4,10 @@ import Playlist from '~/components/TrackPlaylist.vue'
 import { usePlayer } from '~/composables/usePlayer'
 import { useFavorites } from '~/composables/useFavorites'
 
-definePageMeta({ title: 'Избранное' })
+definePageMeta({ 
+  title: 'Избранное',
+middleware: 'auth',
+})
 
 const { playlist, setPlaylist } = usePlayer()
 

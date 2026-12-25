@@ -37,12 +37,15 @@ useHead({
       <slot />
       <aside class="main__sidebar sidebar">
         <div class="sidebar__personal">
-          <span
-            v-if="auth.user?.username"
-            class="sidebar__personal-name"
-          >
-            {{ (auth.user?.username || auth.user?.email || 'Пользователь').replace(/^user_/, '') }}
-          </span>
+          <ClientOnly>
+            <span
+              v-if="auth.user?.username"
+              class="sidebar__personal-name"
+            >
+              {{ (auth.user?.username || auth.user?.email || 'Пользователь').replace(/^user_/, '') }}
+            </span>
+          </ClientOnly>
+          
           <button 
             type="button" 
             class="sidebar__icon" 
