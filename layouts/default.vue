@@ -1,5 +1,7 @@
 <script setup>
+import { onMounted } from 'vue'
 import { useAuthStore } from '~/stores/auth'
+import { useFavoritesStore } from '~/stores/favorites'
 import TheNavbar from '~/components/TheNavbar.vue'
 import PlayerBar from '~/components/PlayerBar.vue'
 import { usePlayer } from '~/composables/usePlayer'
@@ -8,9 +10,15 @@ const route = useRoute()
 const { currentTrack } = usePlayer()
 
 const auth = useAuthStore()
+const favoritesStore = useFavoritesStore()
+
+onMounted(() => {
+  favoritesStore.loadFavorites()
+})
 
 async function handleLogout() {
   auth.logout()
+  favoritesStore.clearFavorites()
   await navigateTo('/login')
 }
 
