@@ -1,6 +1,15 @@
 <script setup>
 import { ref } from 'vue'
+import { useAuthStore } from '~/stores/auth'
+
 const isMenuOpen = ref(false)
+const auth = useAuthStore()
+
+async function handleLogout() {
+  auth.logout()
+  await navigateTo('/login')
+}
+
 </script>
 
 <template>
@@ -50,6 +59,7 @@ const isMenuOpen = ref(false)
           <button
             type="button"
             class="menu__link menu__link_button"
+            @click="handleLogout"
           >
             Выйти
           </button>

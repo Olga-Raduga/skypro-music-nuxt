@@ -1,5 +1,5 @@
 <script setup>
-import { computed, watchEffect } from 'vue'
+import { computed, watch } from 'vue'
 import FilterControls from '~/components/FilterControls.vue'
 import Playlist from '~/components/TrackPlaylist.vue'
 import { useFiltersStore } from '~/stores/filters'
@@ -43,9 +43,13 @@ const genres = computed(() =>
 
 const visibleTracks = computed(() => filters.apply(tracks.value))
 
-  watchEffect(() => {
-  setPlaylist(visibleTracks.value)
-})
+  watch(
+    visibleTracks,
+    (nextTracks) => {
+      setPlaylist(nextTracks)
+    },
+    { immediate: true },
+  )
 </script>
 
 <template>

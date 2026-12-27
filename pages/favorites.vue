@@ -1,10 +1,13 @@
 <script setup>
-import { computed, watchEffect } from 'vue'
+import { computed, watch } from 'vue'
 import Playlist from '~/components/TrackPlaylist.vue'
 import { usePlayer } from '~/composables/usePlayer'
 import { useFavorites } from '~/composables/useFavorites'
 
-definePageMeta({ title: 'Избранное' })
+definePageMeta({ 
+  title: 'Избранное',
+middleware: 'auth',
+})
 
 const { playlist, setPlaylist } = usePlayer()
 
@@ -22,9 +25,13 @@ const favoriteTracks = computed(() =>
   ),
 )
 
-watchEffect(() => {
-  setPlaylist(favoriteTracks.value)
-})
+watch(
+  favoriteTracks,
+  (nextTracks) => {
+    setPlaylist(nextTracks)
+  },
+  { immediate: true },
+)
 </script>
 
 <template>
