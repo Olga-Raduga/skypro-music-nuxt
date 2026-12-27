@@ -178,6 +178,7 @@ watch(
 
             <div class="track-play__like-dis">
               <FavoriteButton
+                v-if="player.currentTrack || props.track"
                 class="track-play__like"
                 :track="player.currentTrack || props.track"
               />

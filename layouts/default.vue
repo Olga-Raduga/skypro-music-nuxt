@@ -9,6 +9,7 @@ import { usePlayer } from '~/composables/usePlayer'
 const route = useRoute()
 const { currentTrack } = usePlayer()
 
+
 const auth = useAuthStore()
 const favoritesStore = useFavoritesStore()
 
@@ -63,14 +64,16 @@ useHead({
             <NuxtImg 
               src="/img/icon/logout.png" 
               alt="Выйти"
-              width="43"
-              height="43"
+              width="40"
+              height="40"
               placeholder
             />
           </button>
         </div>
-        <div class="sidebar__list">
-
+        <div 
+          v-if="route.path === '/' || route.path === '/favorites' || route.path.startsWith('/category/')"
+          class="sidebar__list"
+        >          
             <NuxtLink
               v-for="item in [
                 { id: 2, img: '/img/playlist01.png', alt: 'Плейлист дня' },
