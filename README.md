@@ -1,75 +1,71 @@
-# Nuxt Minimal Starter
+# Skypro.Music — музыкальный сервис
 
-Look at the [Nuxt documentation](https://nuxt.com/docs/getting-started/introduction) to learn more.
+Веб-приложение для прослушивания музыкальных треков, создания подборок и управления личной коллекцией избранного, разработанное в рамках курсового проекта на Nuxt 3 и Vue 3.
 
-## Setup
+## Основной функционал
 
-Make sure to install dependencies:
+* **Каталог треков и подборки:** загрузка общего списка композиций и тематических плейлистов («Плейлист дня», «100 танцевальных хитов», «Инди-заряд») через REST API.
+* **Аудиоплеер:** воспроизведение, пауза, перемотка трека по шкале прогресса, регулировка громкости, переключение на предыдущий/следующий трек, режимы перемешивания (`Shuffle`) и повтора (`Loop`), отображение текущего трека в нижней панели.
+* **Поиск и фильтрация:** мгновенный поиск по названию и фильтрация списка треков по исполнителю, году выпуска и жанру с сохранением состояния фильтров в Pinia.
+* **Авторизация и регистрация:** регистрация нового пользователя, вход по e-mail и паролю, валидация форм, хранение пользовательской сессии и JWT-токенов (`access` и `refresh`) в `localStorage` с автоматическим обновлением токена при истечении срока действия (`401`).
+* **Избранные треки («Мои треки»):** добавление и удаление треков в избранное с мгновенным обновлением состояния сердечка на всех страницах и синхронизацией с сервером.
+* **Приватные маршруты:** защита страницы `/favorites` с помощью Nuxt route middleware с автоматической переадресацией неавторизованных пользователей на страницу входа `/login`.
+* **Переключение темы:** поддержка тёмной и светлой темы оформления с сохранением выбранной темы в `localStorage`.
+* **Обработка ошибок и страница 404:** кастомная страница `error.vue` в едином стиле приложения для несуществующих маршрутов и ошибок сервера.
+* **Юнит-тестирование:** покрытие чистых утилит и ключевых UI-компонентов тестами на базе Vitest и Vue Test Utils.
 
-```bash
-# npm
-npm install
 
-# pnpm
-pnpm install
 
-# yarn
-yarn install
+## Стек технологий
 
-# bun
-bun install
+* **Фреймворк:** Nuxt 3 (Vue 3, Composition API, `<script setup>`)
+* **Управление состоянием:** Pinia (`@pinia/nuxt`)
+* **Стилизация и медиа:** Scoped CSS, CSS-переменные, Nuxt Image (`@nuxt/image`)
+* **Тестирование:** Vitest, `@vue/test-utils`, `happy-dom`
+* **Качество кода:** ESLint (`@nuxt/eslint`)
+
+## Структура проекта
+
+```text
+├── assets/          # Статические ресурсы
+├── components/      # Переиспользуемые UI-компоненты (плеер, фильтры, карточка трека, навигация)
+├── composables/     # Композаблы (управление плеером, переключение темы)
+├── layouts/         # Шаблоны страниц (default, auth)
+├── middleware/      # Защита приватных маршрутов (auth.js)
+├── pages/           # Страницы приложения (главная, категории, избранное, вход, регистрация)
+├── public/          # Шрифты, логотипы и иконки
+├── stores/          # Хранилища Pinia (auth, favorites, filters, player)
+├── tests/           # Юнит-тесты утилит и компонентов
+├── utils/           # Вспомогательные чистые функции
+├── app.vue          # Корневой компонент приложения
+├── error.vue        # Страница обработки ошибок и 404
+└── nuxt.config.ts   # Конфигурация Nuxt
 ```
 
-## Development Server
+## Установка и запуск
 
-Start the development server on `http://localhost:3000`:
+1. **Клонируйте репозиторий:**
+   ```bash
+   git clone https://github.com
+   cd skypro-music-nuxt
+   ```
 
-```bash
-# npm
-npm run dev
+2. **Установите зависимости:**
+   ```bash
+   npm install
+   ```
 
-# pnpm
-pnpm dev
+3. **Запустите сервер для разработки:**
+   ```bash
+   npm run dev
+   ```
+   Приложение будет доступно по адресу `http://localhost:3000`.
 
-# yarn
-yarn dev
+## Полезные команды
 
-# bun
-bun run dev
-```
+* `npm run dev` — запуск в режиме разработки
+* `npm run build` — сборка приложения для продакшена
+* `npm test` — однократный запуск юнит-тестов
+* `npm run test:watch` — запуск тестов в режиме отслеживания изменений
+* `npm run test:coverage` — проверка покрытия кода тестами
 
-## Production
-
-Build the application for production:
-
-```bash
-# npm
-npm run build
-
-# pnpm
-pnpm build
-
-# yarn
-yarn build
-
-# bun
-bun run build
-```
-
-Locally preview production build:
-
-```bash
-# npm
-npm run preview
-
-# pnpm
-pnpm preview
-
-# yarn
-yarn preview
-
-# bun
-bun run preview
-```
-
-Check out the [deployment documentation](https://nuxt.com/docs/getting-started/deployment) for more information.
