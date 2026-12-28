@@ -8,6 +8,7 @@ import { usePlayer } from '~/composables/usePlayer'
 
 const route = useRoute()
 const { currentTrack } = usePlayer()
+const { theme } = useTheme()
 
 
 const auth = useAuthStore()
@@ -62,7 +63,7 @@ useHead({
             @click="handleLogout"
           >
             <NuxtImg 
-              src="/img/icon/logout.png" 
+              :src="theme === 'light' ? '/img/icon/logout-light.svg' : '/img/icon/logout.svg'" 
               alt="Выйти"
               width="40"
               height="40"
@@ -110,11 +111,35 @@ useHead({
 </template>
 
 <style scoped>
+:global(:root) {
+  --bg-main: #181818;
+  --bg-sidebar: #1c1c1c;
+  --bg-wrapper: #383838;
+  --bg-bar: rgba(28, 28, 28, 0.95);
+  --bg-track-icon: #313131;
+  --text-main: #ffffff;
+  --text-muted: #696969;
+  --border-color: #4e4e4e;
+  --progress-bg: #2e2e2e;
+}
+
+:global(.theme-light) {
+  --bg-main: #ffffff;
+  --bg-sidebar: #f6f5f3;
+  --bg-wrapper: #f6f5f3;
+  --bg-bar: rgba(255, 255, 255, 0.95);
+  --bg-track-icon: #f6f4f4;
+  --text-main: #000000;
+  --text-muted: #b1b1b1;
+  --border-color: #d9d9d9;
+  --progress-bg: #d9d9d9;
+}
 .app-shell {
   min-height: 100vh;
-  color: #fff;
-  background: #181818;
+  color: var(--text-main);
+  background: var(--bg-main);
   font-family: 'Montserrat', sans-serif;
+  transition: background-color 0.25s ease, color 0.25s ease;
 }
 .main {
   display: grid;
@@ -139,24 +164,16 @@ useHead({
   font-weight: 400;
   line-height: 72px;
   letter-spacing: -0.8px;
+  color: var(--text-main); 
 }
 .main__sidebar {
   max-width: 418px;
   padding: 20px 90px 20px 78px;
 }
 .sidebar__personal {
-  display: -webkit-box;
-  display: -ms-flexbox;
   display: flex;
-  -webkit-box-orient: horizontal;
-  -webkit-box-direction: normal;
-  -ms-flex-direction: row;
   flex-direction: row;
-  -webkit-box-align: center;
-  -ms-flex-align: center;
   align-items: center;
-  -webkit-box-pack: end;
-  -ms-flex-pack: end;
   justify-content: flex-end;
   padding: 12px 0 15px 0;
 }
@@ -166,14 +183,13 @@ useHead({
   font-weight: 400;
   font-size: 16px;
   line-height: 24px;
-  color: #ffffff;
+  color: var(--text-main);
   margin-right: 16px;
 }
 
 .sidebar__icon {
-  width: 43px;
-  height: 43px;
-  background-color: #313131;
+  width: 40px;
+  height: 40px;
   border-radius: 50%;
   cursor: pointer;
   border: none;
@@ -183,15 +199,8 @@ useHead({
 .sidebar__block {
   height: 100%;
   padding: 240px 0 0 0;
-  display: -webkit-box;
-  display: -ms-flexbox;
   display: flex;
-  -webkit-box-orient: vertical;
-  -webkit-box-direction: normal;
-  -ms-flex-direction: column;
   flex-direction: column;
-  -webkit-box-pack: start;
-  -ms-flex-pack: start;
   justify-content: flex-start;
 }
 
@@ -225,7 +234,7 @@ useHead({
   width: 100%;
   min-height: 100%;
   overflow: hidden;
-  background-color: #383838;
+  background-color: var(--bg-wrapper);
 }
 
 .container {
@@ -233,7 +242,7 @@ useHead({
   height: 100vh;
   margin: 0 auto;
   position: relative;
-  background-color: #181818;
+  background-color: var(--bg-main);
 }
 .player-fallback {
   height: 78px;
@@ -266,4 +275,7 @@ useHead({
 }
 :global(body) {
   margin: 0;
-}</style>
+  background-color: var(--bg-main);
+  color: var(--text-main);
+}
+</style>

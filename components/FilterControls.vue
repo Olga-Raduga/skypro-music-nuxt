@@ -121,24 +121,17 @@ function selectValue(key, value) {
 }
 .centerblock__search {
   width: 100%;
-  border-bottom: 1px solid #4e4e4e;
+  border-bottom: 1px solid var(--border-color);
   margin-bottom: 51px;
-  display: -webkit-box;
-  display: -ms-flexbox;
   display: flex;
-  -webkit-box-orient: horizontal;
-  -webkit-box-direction: normal;
-  -ms-flex-direction: row;
   flex-direction: row;
-  -webkit-box-align: center;
-  -ms-flex-align: center;
   align-items: center;
 }
 .search__svg {
   width: 17px;
   height: 17px;
   margin-right: 5px;
-  stroke: #ffffff;
+  stroke: var(--text-main);
   fill: transparent;
 }
 
@@ -153,12 +146,12 @@ function selectValue(key, value) {
   font-weight: 400;
   font-size: 16px;
   line-height: 24px;
-  color: #ffffff;
+  color: var(--text-main);
 }
 
 .search__text::-webkit-input-placeholder {
   background-color: transparent;
-  color: #ffffff;
+  color: var(--text-main);
   font-style: normal;
   font-weight: 400;
   font-size: 16px;
@@ -167,7 +160,7 @@ function selectValue(key, value) {
 
 .search__text:-ms-input-placeholder {
   background-color: transparent;
-  color: #ffffff;
+  color: var(--text-main);
   font-style: normal;
   font-weight: 400;
   font-size: 16px;
@@ -176,7 +169,7 @@ function selectValue(key, value) {
 
 .search__text::-ms-input-placeholder {
   background-color: transparent;
-  color: #ffffff;
+  color: var(--text-main);
   font-style: normal;
   font-weight: 400;
   font-size: 16px;
@@ -185,7 +178,7 @@ function selectValue(key, value) {
 
 .search__text::placeholder {
   background-color: transparent;
-  color: #ffffff;
+  color: var(--text-main);
   font-style: normal;
   font-weight: 400;
   font-size: 16px;
@@ -213,12 +206,12 @@ function selectValue(key, value) {
   font-weight: 400;
   font-size: 16px;
   line-height: 24px;
-  color: #ffffff;
+  color: var(--text-main);
   background-color: transparent;
-  border: 1px solid #ffffff;
+  border: 1px solid var(--text-main);
   border-radius: 60px;
   padding: 6px 20px;
-  color: #ffffff;
+  color: var(--text-main);
   cursor: pointer;
   transition: all 0.2s ease;
 }
@@ -246,15 +239,15 @@ function selectValue(key, value) {
   max-height: 260px;
   overflow-y: auto;
   padding: 8px;
-  background: #2d2d2d;
-  border: 1px solid #4e4e4e;
+  background: var(--bg-track-icon);
+  border: 1px solid var(--bg-sidebar);
   border-radius: 8px;
 }
 .filter__option {
   display: block;
   width: 100%;
   padding: 8px 12px;
-  color: #fff;
+  color: var(--text-main);
   text-align: left;
   background: transparent;
   border: 0;
