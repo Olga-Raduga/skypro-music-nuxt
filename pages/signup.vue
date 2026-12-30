@@ -22,7 +22,7 @@ async function submit() {
     formError.value = 'Введите корректный e-mail'
     return
   }
-  if (password.value.length < 6) {
+  if (password.value.trim().length < 6) {
     formError.value = 'Пароль должен быть не короче 6 символов'
     return
   }
@@ -87,13 +87,13 @@ async function submit() {
 
     if (errors && typeof errors === 'object') {
       const field = Object.keys(errors)[0]
-      formError.value = errors[field]?.[0] || 'Проверьте данные'
-    } else if (status === 412 || String(data?.message).includes('email')) {
-      formError.value = 'Пользователь с таким e-mail уже зарегистрирован'
+      formError.value = errors[field]?.[0] || 'Проверьте введённые данные'
+    } else if (status === 403 || status === 412) {
+      formError.value = data?.message || 'Пользователь с таким e-mail уже зарегистрирован'
     } else if (status === 400) {
-      formError.value = data?.message || 'Проверьте данные формы'
+      formError.value = data?.message || 'Проверьте корректность почты и пароля'
     } else {
-      formError.value = 'Не удалось зарегистрироваться. Попробуйте позже'
+      formError.value = data?.message || 'Сервер недоступен. Попробуйте позже'
     }
   } finally {
     isLoading.value = false
@@ -220,7 +220,7 @@ async function submit() {
 
 .auth-form__error {
   margin: 0;
-  color: #ff6b6b;
+  color: #d93025;
   font-size: 14px;
 }
 

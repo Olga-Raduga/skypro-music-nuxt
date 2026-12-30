@@ -10,7 +10,6 @@ const route = useRoute()
 const { currentTrack } = usePlayer()
 const { theme } = useTheme()
 
-
 const auth = useAuthStore()
 const favoritesStore = useFavoritesStore()
 
@@ -23,7 +22,6 @@ async function handleLogout() {
   favoritesStore.clearFavorites()
   await navigateTo('/login')
 }
-
 
 useHead({
   title: computed(() =>
@@ -107,6 +105,12 @@ useHead({
         ></div>
       </template>
     </ClientOnly>
+    <div
+      v-if="favoritesStore.errorMessage"
+      class="toast-error"
+    >
+      {{ favoritesStore.errorMessage }}
+    </div>
   </div>
 </template>
 
@@ -122,7 +126,6 @@ useHead({
   --border-color: #4e4e4e;
   --progress-bg: #2e2e2e;
 }
-
 :global(.theme-light) {
   --bg-main: #ffffff;
   --bg-sidebar: #f6f5f3;
@@ -177,7 +180,6 @@ useHead({
   justify-content: flex-end;
   padding: 12px 0 15px 0;
 }
-
 .sidebar__personal-name {
   font-style: normal;
   font-weight: 400;
@@ -186,7 +188,6 @@ useHead({
   color: var(--text-main);
   margin-right: 16px;
 }
-
 .sidebar__icon {
   width: 40px;
   height: 40px;
@@ -195,7 +196,6 @@ useHead({
   border: none;
   background-color: transparent;
 }
-
 .sidebar__block {
   height: 100%;
   padding: 240px 0 0 0;
@@ -203,40 +203,33 @@ useHead({
   flex-direction: column;
   justify-content: flex-start;
 }
-
 .sidebar__list {
   display: flex;
   flex-direction: column;
   align-items: center;
   padding-top: 240px;
 }
-
 .sidebar__item {
   width: 250px;
   height: 150px;
 }
-
 .sidebar__item:not(:last-child) {
   margin-bottom: 30px;
 }
-
 .sidebar__link {
   width: 100%;
   height: 100%;
 }
-
 .sidebar__img {
   width: 100%;
   height: auto;
 }
-
 .wrapper {
   width: 100%;
   min-height: 100%;
   overflow: hidden;
   background-color: var(--bg-wrapper);
 }
-
 .container {
   max-width: 1920px;
   height: 100vh;
@@ -246,6 +239,18 @@ useHead({
 }
 .player-fallback {
   height: 78px;
+}
+.toast-error {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1000;
+  padding: 12px 20px;
+  border-radius: 8px;
+  background-color: #d93025;
+  color: #ffffff;
+  font-size: 14px;
 }
 @media (max-width: 1100px) {
   .main {

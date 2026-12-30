@@ -164,7 +164,8 @@ const formattedDuration = computed(() => {
   white-space: nowrap;
 }
 .track__time {
-  min-width: 100px;
+  min-width: auto;
+  display: flex;
   text-align: right;
   white-space: nowrap;
 }

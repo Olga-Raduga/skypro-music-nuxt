@@ -102,7 +102,7 @@ useHead({ title: 'Ошибка' })
   font-size: 160px;
   font-weight: 400;
   line-height: 1;
-  color: #ffffff;
+  color: var(--text-main);
   font-family: 'Montserrat', sans-serif;
 }
 .error-page__title-row {
@@ -118,7 +118,7 @@ useHead({ title: 'Ошибка' })
   font-size: 32px;
   font-weight: 400;
   line-height: 40px;
-  color: #ffffff;
+  color: var(--text-main);
 }
 
 .error-page__smile {

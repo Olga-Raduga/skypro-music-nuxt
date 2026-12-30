@@ -84,9 +84,9 @@ export const useFavoritesStore = defineStore('favorites', () => {
       return
     }
 
+    errorMessage.value = ''
     const trackId = String(track._id)
     const currentlyLiked = isFavorite(trackId)
-
     const previousTracks = [...favoriteTracks.value]
 
     if (currentlyLiked) {
@@ -103,6 +103,10 @@ export const useFavoritesStore = defineStore('favorites', () => {
       })
     } catch {
         favoriteTracks.value = previousTracks
+        errorMessage.value = 'Не удалось обновить избранное. Попробуйте позже.'
+    setTimeout(() => {
+      errorMessage.value = ''
+    }, 4000)
     }
   }
 
