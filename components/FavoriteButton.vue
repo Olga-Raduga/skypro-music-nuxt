@@ -1,25 +1,25 @@
 <script setup>
 import { computed } from 'vue'
+import { useFavoritesStore } from '~/stores/favorites'
 
 const props = defineProps({
   track: {
     type: Object,
-    default: null,
+    required: true,
   },
 })
 
-const { isFavorite, toggleFavorite } = useFavorites()
+const favoritesStore = useFavoritesStore()
 
 const trackId = computed(() => props.track?._id ?? null)
 
 const isLiked = computed(() => {
-  return trackId.value !== null && isFavorite(trackId.value)
+  return trackId.value !== null && favoritesStore.isFavorite(trackId.value)
 })
 
-function handleClick() {
-  if (trackId.value !== null) {
-    toggleFavorite(trackId.value)
-  }
+function handleClick(event) {
+  event.stopPropagation()
+  favoritesStore.toggleFavorite(props.track)
 }
 </script>
 

@@ -17,11 +17,11 @@ const formError = ref('')
 async function submit() {
   formError.value = ''
   
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value)) {
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())) {
     formError.value = 'Введите корректный e-mail'
     return
   }
-  if (password.value.length < 6) {
+  if (password.value.trim().length < 6) {
     formError.value = 'Пароль должен быть не короче 6 символов'
     return
   }
@@ -29,7 +29,7 @@ async function submit() {
   isLoading.value = true
   try {
     const credentials = {
-      email: email.value,
+      email: email.value.trim(),
       password: password.value,
     }
 
@@ -60,12 +60,17 @@ async function submit() {
     }
     
     await navigateTo('/', { replace: true })
-  } catch {
+  } catch (err) {
+    const status = err?.response?.status ?? err?.statusCode ?? err?.status
+    const data = err?.response?._data ?? err?.data ?? {}
+
     
-    showError({
-      statusCode: 401,
-      statusMessage: 'Не удалось войти. Проверьте e-mail и пароль.',
-    })
+    
+    if (status === 401) {
+      formError.value = data?.message || 'Пользователь с таким email или паролем не найден'
+    } else {
+      formError.value = 'Сервер недоступен. Попробуйте позже'
+    }
   } finally {
     isLoading.value = false
   }
@@ -188,7 +193,7 @@ async function submit() {
 }
 .auth-form__error {
   margin: 0;
-  color: #ff6b6b;
+  color: #d93025;
   font-size: 14px;
 }
 .auth-form__buttons {

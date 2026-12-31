@@ -68,7 +68,7 @@ defineProps({
 }
 .playlist-title__col {
   min-width: 0;
-  color: #4E4E4E;
+  color: var(--border-color);
   font-size: 14px;
   letter-spacing: 2px;
   line-height: 24px;

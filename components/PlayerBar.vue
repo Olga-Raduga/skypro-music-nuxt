@@ -178,6 +178,7 @@ watch(
 
             <div class="track-play__like-dis">
               <FavoriteButton
+                v-if="player.currentTrack || props.track"
                 class="track-play__like"
                 :track="player.currentTrack || props.track"
               />
@@ -233,6 +234,8 @@ watch(
   z-index: 100;
   width: 100%;
   background: rgba(28, 28, 28, 0.5);
+  background-color: var(--bg-bar);
+  color: var(--text-main);
 }
 .bar__content {
   display: flex;
@@ -251,8 +254,8 @@ watch(
     to right,
     #a66cff 0,
     #a66cff var(--progress),
-    #2e2e2e var(--progress),
-    #2e2e2e 100%
+    var(--progress-bg) var(--progress),
+    var(--progress-bg) 100%
   );
   cursor: pointer;
 }
@@ -447,7 +450,7 @@ watch(
 .track-play__image {
   width: 51px;
   height: 51px;
-  background-color: #313131;
+  background-color: var(--bg-bar);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -475,7 +478,7 @@ watch(
   font-weight: 400;
   font-size: 16px;
   line-height: 24px;
-  color: #ffffff;
+  color: var(--text-main);
   white-space: nowrap;
 }
 
@@ -533,15 +536,8 @@ watch(
   display: -webkit-box;
   display: -ms-flexbox;
   display: flex;
-  -webkit-box-orient: horizontal;
-  -webkit-box-direction: normal;
-  -ms-flex-direction: row;
   flex-direction: row;
-  -webkit-box-align: center;
-  -ms-flex-align: center;
   align-items: center;
-  -webkit-box-pack: end;
-  -ms-flex-pack: end;
   justify-content: end;
 }
 

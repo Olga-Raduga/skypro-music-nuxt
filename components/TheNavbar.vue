@@ -4,6 +4,7 @@ import { useAuthStore } from '~/stores/auth'
 
 const isMenuOpen = ref(false)
 const auth = useAuthStore()
+const { theme, toggleTheme } = useTheme()
 
 async function handleLogout() {
   auth.logout()
@@ -17,7 +18,7 @@ async function handleLogout() {
     <a class="nav__logo logo" href="#top" aria-label="Skypro.Music">
       <NuxtImg 
         class="logo__image" 
-        src="/img/logo.png" 
+        :src="theme === 'light' ? '/img/logo_modal.png' : '/img/logo.png'" 
         alt="Skypro.Music"
         width="114"
         height="17"
@@ -68,10 +69,11 @@ async function handleLogout() {
           <button
             type="button"
             class="player__btn-theme"
-            aria-label="Сменить тему"
+            :aria-label="theme === 'dark' ? 'Включить светлую тему' : 'Включить тёмную тему'"
+            @click="toggleTheme"
             >
             <NuxtImg 
-              src="/img/theme.png" 
+              :src="theme === 'light' ? '/img/theme-light.png' : '/img/theme.png'" 
               alt="Сменить тему" 
               class="player__btn-theme-icon"
               width="20"
@@ -87,7 +89,7 @@ async function handleLogout() {
 <style scoped>
 .main__nav {
   width: 244px;
-  background-color: #181818;
+  background-color: var(--bg-sidebar);
   padding: 20px 0 20px 36px;
 }
 .nav__logo {
@@ -108,15 +110,8 @@ async function handleLogout() {
   width: 20px;
   height: 36px;
   padding: 13px 0;
-  display: -webkit-box;
-  display: -ms-flexbox;
   display: flex;
-  -webkit-box-orient: vertical;
-  -webkit-box-direction: normal;
-  -ms-flex-direction: column;
   flex-direction: column;
-  -webkit-box-pack: justify;
-  -ms-flex-pack: justify;
   justify-content: space-between;
   background-color: transparent;
   border: none;
@@ -129,13 +124,13 @@ async function handleLogout() {
 .logo__image {
   width: 113.33px;
   height: 17px;
-  color: #181818;
+  color: var(--bg-main);
 }
 .burger__line {
   display: inline-block;
   width: 100%;
   height: 1px;
-  background-color: #d3d3d3;
+  background-color: var(--text-main);
 }
 
 .menu__list {
@@ -149,7 +144,7 @@ async function handleLogout() {
 }
 
 .menu__link {
-  color: #ffffff;
+  color: var(--text-main);
   font-weight: 400;
   font-size: 16px;
   line-height: 24px;

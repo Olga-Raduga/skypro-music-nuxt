@@ -97,7 +97,7 @@ const formattedDuration = computed(() => {
   width: 30px;
   height: 30px;
   margin-right: 12px;
-  background: #313131;
+  background: var(--bg-track-icon);
   object-fit: contain;
   padding: 16px;
 }
@@ -106,7 +106,7 @@ const formattedDuration = computed(() => {
   width: 18px;
   height: 17px;
   fill: transparent;
-  stroke: #4e4e4e;
+  stroke: var(--border-color);
 }
 
 .track__title-link {
@@ -114,7 +114,7 @@ const formattedDuration = computed(() => {
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
-  color: #ffffff;
+  color: var(--text-main);
 }
 
 .track__title-span {
@@ -122,7 +122,7 @@ const formattedDuration = computed(() => {
   font-weight: 400;
   font-size: 16px;
   line-height: 24px;
-  color: #4e4e4e;
+  color: var(--border-color);
 }
 
 .track__author {
@@ -148,7 +148,7 @@ const formattedDuration = computed(() => {
   font-weight: 400;
   font-size: 16px;
   line-height: 24px;
-  color: #696969;
+  color: var(--text-muted);
 }
 
 .track__time-svg {
@@ -156,15 +156,16 @@ const formattedDuration = computed(() => {
   height: 12px;
   margin-right: 17px;
   fill: transparent;
-  stroke: #696969;
+  stroke: var(--text-muted);
 }
 .track__date {
   min-width: 0;
-  color: #696969;
+  color: var(--text-muted);
   white-space: nowrap;
 }
 .track__time {
-  min-width: 100px;
+  min-width: auto;
+  display: flex;
   text-align: right;
   white-space: nowrap;
 }
@@ -174,7 +175,7 @@ const formattedDuration = computed(() => {
   font-size: 16px;
   line-height: 24px;
   text-align: right;
-  color: #696969;
+  color: var(--text-muted);
 }
 .track__title-button {
   padding: 0;
